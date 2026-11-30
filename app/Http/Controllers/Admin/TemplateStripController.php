@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\Process\Process;
@@ -49,8 +48,6 @@ class TemplateStripController extends Controller
         ];
         $existed = $q->exists();
         $existed ? $q->update($data) : DB::table('templates')->insert($data + ['created_at' => now()]);
-
-        Artisan::call('optimize:clear');
 
         return response()->json([
             'message' => ($existed ? 'Berhasil memperbarui template ' : 'Berhasil menambahkan template ')
