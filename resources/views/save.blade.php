@@ -5,7 +5,7 @@
 
 @section('content')
 
-<section class="mx-auto grid max-w-6xl items-start gap-12 px-6 pb-16 pt-12 md:grid-cols-2 page-enter">
+<section class="mx-auto grid max-w-6xl items-start gap-12 px-6 pb-16 pt-12 md:grid-cols-2 page-enter print:hidden">
 
     {{-- ================= Sisi kiri: hasil ================= --}}
     <div class="animate-rise">
@@ -86,7 +86,7 @@
                 </div>
             </div>
 
-            <div class="mt-5 flex items-center gap-2">
+            <div class="mt-5 flex flex-wrap items-center gap-2">
                 {{-- !px-0 tidak perlu: .btn tanpa .btn-sm memang sudah tidak
                      memberi padding horizontal. --}}
                 <button type="button" id="shareWA" class="btn btn-outline h-11 w-11 shrink-0 p-0"
@@ -106,15 +106,56 @@
         </div>
 
         {{-- Navigasi --}}
-        <div class="flex items-center gap-3 pt-2">
-            <a href="{{ route('camera') }}" class="btn btn-outline btn-md flex-1">
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+            <a href="{{ route('camera') }}" class="btn btn-outline btn-md w-full sm:flex-1">
                 <x-icon name="arrow-left" class="h-4 w-4" />
                 Ambil Ulang
             </a>
-            <a href="{{ route('home') }}" class="btn btn-primary btn-md flex-1">Selesai</a>
+            <a href="{{ route('home') }}" class="btn btn-primary btn-md w-full sm:flex-1">Selesai</a>
         </div>
     </div>
 </section>
+
+<div class="print-only">
+    <img src="{{ asset('storage/' . $photo->result_image_path) }}" alt="Hasil photostrip">
+</div>
+
+@push('styles')
+<style>
+  @page {
+    size: 4in 6in;
+    margin: 0;
+  }
+  .print-only {
+    display: none;
+  }
+  @media print {
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .print-area {
+      background: #fff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .print-only {
+      display: block !important;
+      width: 4in;
+      height: 6in;
+      overflow: hidden;
+    }
+    .print-only img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+</style>
+@endpush
 
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>

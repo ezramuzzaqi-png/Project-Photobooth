@@ -11,7 +11,7 @@
     <div class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full accent-haze blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full accent-haze blur-3xl" aria-hidden="true"></div>
 
-    <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-16 md:grid-cols-2 md:pt-24">
+    <div class="relative mx-auto grid max-w-6xl items-center gap-6 sm:gap-10 md:gap-14 px-6 pb-20 pt-16 md:grid-cols-2 md:pt-24">
 
         {{-- Copy --}}
         <div class="animate-rise">
@@ -66,7 +66,7 @@
 
         {{-- Showcase photostrip: susunan bertumpuk, semua terkurung di dalam
              kolom (pos absolut) supaya tidak meluber keluar container. --}}
-        <div class="relative mx-auto h-[38rem] w-full max-w-[22rem] animate-rise" style="animation-delay:.1s">
+        <div class="relative mx-auto h-[38rem] w-full sm:max-w-[22rem] animate-rise" style="animation-delay:.1s">
             @php $spots = [
                 ['left' => '4%',  'top' => '0%',  'w' => '56%', 'tilt' => -6, 'z' => 1],
                 ['left' => '26%', 'top' => '15%', 'w' => '60%', 'tilt' => 4,  'z' => 3],
@@ -164,7 +164,7 @@
 
 {{-- ============================ CTA ============================ --}}
 <section class="safe-x mx-auto max-w-6xl px-6 pb-8">
-    <div class="relative overflow-hidden rounded-4xl bg-brand-panel px-8 py-16 text-center text-white md:py-20">
+    <div class="relative overflow-hidden rounded-4xl bg-brand-panel px-4 sm:px-8 py-16 text-center text-white md:py-20">
         <div class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full accent-haze blur-3xl" aria-hidden="true"></div>
         <div class="relative">
             <div class="film-line mx-auto w-32 opacity-50" aria-hidden="true"></div>

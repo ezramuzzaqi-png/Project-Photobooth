@@ -10,7 +10,7 @@
     'points' => [],
 ])
 
-<div class="safe-x mx-auto max-w-5xl px-6 py-14 page-enter">
+<div class="safe-x mx-auto max-w-5xl px-4 sm:px-6 py-14 page-enter">
     <div class="grid overflow-hidden rounded-4xl shadow-lift ring-1 ring-black/[.05] md:grid-cols-2">
 
         {{-- Panel brand.

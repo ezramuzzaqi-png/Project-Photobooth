@@ -20,13 +20,13 @@
     @stack('styles')
 </head>
 <body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen">
-    @include('components.navbar')
+    <div class="print:hidden">@include('components.navbar')</div>
 
     <main>
         @yield('content')
     </main>
 
-    <footer class="mt-20 bg-brand-orange text-white">
+    <footer class="mt-20 bg-brand-orange text-white print:hidden">
         <div class="max-w-6xl mx-auto px-6 pt-12 pb-6 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
                 <div class="film-line w-40 opacity-70"></div>

@@ -3,7 +3,7 @@
 @section('title', "Pilih Desain — HOLD' MOMENT")
 
 @section('content')
-<section class="safe-x max-w-6xl mx-auto px-6 pt-10 pb-14 page-enter">
+<section class="safe-x max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 page-enter">
     <h1 class="page-title">Pilih Desain Strip</h1>
     <p class="text-brand-muted mt-2 text-sm">Foto sudah lengkap — tinggal pilih desain favoritmu, lalu simpan.</p>
 
@@ -19,13 +19,13 @@
                 <span id="previewLayoutBadge" class="text-xs font-bold bg-brand-orange text-white rounded-full px-3 py-1"></span>
             </div>
             <p id="previewDesignLabel" class="mt-1 text-xs text-brand-muted">Desain: Polos</p>
-            <canvas id="stripPreview" class="mt-4 w-full max-w-[420px] mx-auto rounded-2xl border border-black/10"></canvas>
+            <canvas id="stripPreview" class="mt-4 w-full max-w-full sm:max-w-[420px] mx-auto rounded-2xl border border-black/10"></canvas>
             <p id="saveError" class="hidden mt-3 text-sm text-red-700" role="alert"></p>
             <div class="mt-4 flex flex-wrap gap-3">
                 <a href="{{ route('camera') }}" class="btn btn-outline btn-md font-semibold">
                     <x-icon name="arrow-left" class="h-4 w-4" /> Ganti Foto
                 </a>
-                <button id="btnSave" type="button" class="btn btn-primary btn-md flex-1 min-w-52">
+                <button id="btnSave" type="button" class="btn btn-primary btn-md flex-1 w-full sm:min-w-52">
                     Simpan &amp; Lihat Hasil
                 </button>
             </div>
@@ -39,7 +39,7 @@
                 <p class="font-bold text-sm">Desain Strip</p>
                 <span id="designCountDesain" class="text-xs text-brand-muted"></span>
             </div>
-            <div class="grid grid-cols-2 gap-3 max-h-[32rem] overflow-y-auto pr-1"
+            <div class="grid grid-cols-2 gap-3 sm:max-h-[32rem] sm:overflow-y-auto sm:pr-1"
                  id="designListDesain" role="radiogroup" aria-label="Pilih desain strip">
                 <button data-template="" role="radio" aria-checked="true"
                     class="design-card relative rounded-xl border border-brand-orange bg-brand-orange/10 overflow-hidden text-left transition hover:shadow-card">
@@ -83,9 +83,9 @@
                        class="design-card relative rounded-xl border border-brand-line-strong overflow-hidden text-left transition hover:border-brand-orange/50 hover:shadow-card">
                         <span class="tick hidden absolute top-2 right-2 w-6 h-6 rounded-full bg-brand-orange text-white flex items-center justify-center shadow"><x-icon name="check" class="w-3.5 h-3.5" /></span>
                         @if($t->background_image)
-                            <img src="{{ asset('storage/' . $t->background_image) }}" alt="{{ $t->name }}" class="block h-28 w-full object-cover bg-brand-card-light" onerror="this.style.visibility='hidden'">
+                            <img src="{{ asset('storage/' . $t->background_image) }}" alt="{{ $t->name }}" class="block h-auto sm:h-28 w-full object-cover bg-brand-card-light" onerror="this.style.visibility='hidden'">
                         @elseif($t->frame_image)
-                            <img src="{{ asset('storage/' . $t->frame_image) }}" alt="{{ $t->name }}" class="block h-28 w-full object-cover bg-brand-card-light" onerror="this.style.visibility='hidden'">
+                            <img src="{{ asset('storage/' . $t->frame_image) }}" alt="{{ $t->name }}" class="block h-auto sm:h-28 w-full object-cover bg-brand-card-light" onerror="this.style.visibility='hidden'">
                         @else
                             <span class="block h-28 bg-brand-card-light flex items-center justify-center text-xs">—</span>
                         @endif

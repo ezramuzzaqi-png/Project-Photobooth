@@ -3,7 +3,7 @@
 @section('title', "Camera — HOLD' MOMENT")
 
 @section('content')
-<section class="safe-x max-w-6xl mx-auto px-6 pt-10 pb-14 page-enter" x-data>
+<section class="safe-x max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 page-enter" x-data>
     <h1 class="page-title">Photobooth Camera</h1>
     <p class="text-brand-muted mt-2 text-sm">Atur format & filter, jepret momen serumu, pilih desain, lalu simpan.</p>
 
@@ -12,27 +12,27 @@
              Sumber data TETAP tombol picker lama di panel kontrol (disembunyikan,
              dipakai sebagai sumber tunggal agar semua logika lama ikut jalan). --}}
         <div class="relative max-lg:order-first" id="toolRailWrap">
-            <div class="card flex gap-1 p-2 lg:sticky lg:top-24 lg:flex-col lg:flex-row" id="toolRail">
+            <div class="card flex gap-1 p-1.5 sm:p-2 lg:sticky lg:top-24 lg:flex-col lg:flex-row" id="toolRail">
                 <button type="button" data-tool="strip" aria-expanded="false" aria-controls="toolPopup" aria-haspopup="dialog"
-                    class="tool-btn flex-1 lg:w-full flex flex-col items-center gap-1 rounded-2xl px-2 py-3 transition-all duration-200">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15M3.5 12h17" stroke-linecap="round"/></svg>
+                    class="tool-btn flex-1 lg:w-full flex flex-col items-center gap-1 rounded-2xl px-2 py-2 sm:py-3 transition-all duration-200">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15M3.5 12h17" stroke-linecap="round"/></svg>
                     <span class="text-xs font-bold leading-none">Strip</span>
                     <span class="tool-val text-[11px] leading-none opacity-70" id="toolValStrip">2x2</span>
                 </button>
                 <button type="button" data-tool="filter" aria-expanded="false" aria-controls="toolPopup" aria-haspopup="dialog"
-                    class="tool-btn flex-1 lg:w-full flex flex-col items-center gap-1 rounded-2xl px-2 py-3 transition-all duration-200">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8" stroke-linecap="round"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>
+                    class="tool-btn flex-1 lg:w-full flex flex-col items-center gap-1 rounded-2xl px-2 py-2 sm:py-3 transition-all duration-200">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8" stroke-linecap="round"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>
                     <span class="text-xs font-bold leading-none">Filter</span>
                     <span class="tool-val text-[11px] leading-none opacity-70" id="toolValFilter">Normal</span>
                 </button>
                 <button type="button" data-tool="timer" aria-expanded="false" aria-controls="toolPopup" aria-haspopup="dialog"
-                    class="tool-btn flex-1 lg:w-full flex flex-col items-center gap-1 rounded-2xl px-2 py-3 transition-all duration-200">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 3h5" stroke-linecap="round"/></svg>
+                    class="tool-btn flex-1 lg:w-full flex flex-col items-center gap-1 rounded-2xl px-2 py-2 sm:py-3 transition-all duration-200">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 3h5" stroke-linecap="round"/></svg>
                     <span class="text-xs font-bold leading-none">Timer</span>
                     <span class="tool-val text-[11px] leading-none opacity-70" id="toolValTimer">3s</span>
                 </button>
             </div>
-            <div id="toolPopup" role="dialog" aria-modal="false" aria-labelledby="toolPopupTitle" class="hidden absolute z-30 lg:left-full lg:top-0 lg:ml-3 lg:mt-0 left-0 top-full mt-3 w-[300px] max-w-[calc(100vw-3rem)] card p-5">
+            <div id="toolPopup" role="dialog" aria-modal="false" aria-labelledby="toolPopupTitle" class="hidden absolute z-30 lg:left-full lg:top-0 lg:ml-3 lg:mt-0 left-0 top-full mt-3 w-full sm:w-[300px] max-h-[80vh] overflow-y-auto card p-5">
                 <div class="flex items-center justify-between">
                     <p id="toolPopupTitle" class="font-bold text-sm">Pilih Strip</p>
                     <button type="button" id="toolPopupClose" class="w-8 h-8 rounded-full hover:bg-brand-card-light flex items-center justify-center transition" aria-label="Tutup (Esc)">
@@ -46,7 +46,7 @@
                         <div id="stripFormatCards" class="space-y-2"></div>
                     </div>
                 </div>
-                <div id="toolPopupBodyFilter" class="hidden grid grid-cols-3 gap-3"></div>
+                <div id="toolPopupBodyFilter" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
                 <div id="toolPopupBodyTimer" class="hidden flex gap-2"></div>
             </div>
         </div>
@@ -142,31 +142,33 @@
             <canvas id="captureCanvas" class="hidden"></canvas>
             <div class="mt-4 flex flex-wrap gap-3">
                 <button id="btnCapture" type="button" disabled
-                        class="btn btn-primary btn-md disabled:opacity-40">
+                        class="btn btn-primary btn-md disabled:opacity-40 w-full sm:w-auto">
                     Jepret Foto
                 </button>
-                <button id="btnRetakeOne" type="button"
-                        class="btn btn-outline btn-md border-brand-line-strong">
-                    <x-icon name="refresh" class="w-4 h-4" /> Retake terakhir
-                </button>
-                <button id="btnRetakeAll" type="button"
-                        class="btn btn-outline btn-md border-brand-line-strong">
-                    <x-icon name="refresh" class="w-4 h-4" /> Ulangi semua
-                </button>
+                <div class="grid grid-cols-2 gap-3 w-full sm:contents">
+                    <button id="btnRetakeOne" type="button"
+                            class="btn btn-outline btn-md border-brand-line-strong w-full sm:w-auto">
+                        <x-icon name="refresh" class="w-4 h-4" /> Retake terakhir
+                    </button>
+                    <button id="btnRetakeAll" type="button"
+                            class="btn btn-outline btn-md border-brand-line-strong w-full sm:w-auto">
+                        <x-icon name="refresh" class="w-4 h-4" /> Ulangi semua
+                    </button>
+                </div>
             </div>
-            <div class="mt-4 flex flex-wrap items-center gap-3">
+            <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                 <button id="mirrorToggle" type="button" aria-pressed="true"
-                        class="rounded-full border border-brand-line-strong px-5 py-2.5 text-sm font-semibold hover:border-brand-orange">
+                        class="w-full sm:w-auto rounded-full border border-brand-line-strong px-5 py-2.5 text-sm font-semibold hover:border-brand-orange">
                     Mirror: ON — preview seperti kaca
                 </button>
-                <p class="text-xs text-brand-muted"><span class="font-bold text-brand-text" id="visitorLabel">Pengunjung: -</span> <span class="mx-1" aria-hidden="true">•</span> <span id="progressLabel">0 / 4 foto terisi</span></p>
+                <p class="text-xs text-brand-muted sm:ml-1"><span class="font-bold text-brand-text" id="visitorLabel">Pengunjung: -</span> <span class="mx-1" aria-hidden="true">•</span> <span id="progressLabel">0 / 4 foto terisi</span></p>
             </div>
             <p id="captureError" class="hidden mt-3 text-sm text-red-700" role="alert"></p>
         </div>
 
         {{-- Kanan: Preview strip (otomatis ikut pilihan format) --}}
         <aside class="card p-6">
-            <div class="flex items-center gap-2 text-[11px] font-bold mb-4" id="stepBar" role="list" aria-label="Tahap pembuatan photostrip"></div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold mb-4" id="stepBar" role="list" aria-label="Tahap pembuatan photostrip"></div>
             <div class="flex items-center justify-between">
                 <p class="font-bold text-sm">Strip Preview</p>
                 <span id="previewLayoutBadge" class="text-xs font-bold bg-brand-orange text-white rounded-full px-3 py-1">2x2</span>
@@ -747,7 +749,7 @@
                     + '<span aria-hidden="true" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold '
                     + (done ? 'bg-brand-orange text-white' : (active ? 'border-2 border-brand-orange text-brand-orange' : 'bg-brand-card-light text-brand-muted')) + '">'
                     + (done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : n) + '</span>'
-                    + '<span aria-hidden="true" class="' + ((active || done) ? 'text-brand-text' : 'text-brand-muted') + '">' + st[1] + '</span></span>';
+                    + '<span aria-hidden="true" class="min-w-0 truncate ' + ((active || done) ? 'text-brand-text' : 'text-brand-muted') + '">' + st[1] + '</span></span>';
                 if (i < steps.length - 1) html += '<span aria-hidden="true" class="flex-1 h-[2px] rounded ' + ((n === 1 && full) ? 'bg-brand-orange' : 'bg-black/10') + '"></span>';
             });
             bar.innerHTML = html;

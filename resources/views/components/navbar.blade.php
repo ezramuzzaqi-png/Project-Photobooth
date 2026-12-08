@@ -9,7 +9,7 @@
 
 <header x-data="{ open: false, scrolled: false }"
         @scroll.window="scrolled = window.scrollY > 10"
-        class="safe-x sticky top-0 z-40 border-b border-brand-line bg-brand-bg/90 backdrop-blur supports-[backdrop-filter]:bg-brand-bg/70
+        class="safe-x sticky top-0 z-40 border-b border-brand-line bg-brand-bg/95 backdrop-blur supports-[backdrop-filter]:bg-brand-bg/70 sm:bg-brand-bg/90
                transition-all duration-300"
         :class="scrolled ? 'shadow-sm' : ''">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
@@ -88,11 +88,13 @@
     <nav id="mobile-nav" x-show="open" x-cloak x-transition.duration.200ms
          class="border-t border-brand-line bg-brand-bg px-6 py-4 md:hidden" aria-label="Navigasi mobile">
         <div class="grid gap-1">
+
+            {{-- Blok 1: Link navigasi utama --}}
             @foreach ($links as $l)
                 <a href="{{ route($l['route']) }}"
                    @click="open = false"
                    @class([
-                       'rounded-2xl px-4 py-3 text-sm font-semibold transition',
+                       'block rounded-2xl px-4 py-3 text-sm font-semibold transition',
                        'bg-brand-orange text-white shadow-glow' => request()->routeIs($l['match']),
                        'text-brand-text hover:bg-brand-card-light' => !request()->routeIs($l['match']),
                    ])>
@@ -100,34 +102,34 @@
                 </a>
             @endforeach
 
-            <a href="{{ route('camera') }}"
-               @click="open = false"
-               @class([
-                   'rounded-2xl px-4 py-3 text-sm font-semibold transition',
-                   'bg-brand-orange text-white shadow-glow' => request()->routeIs('camera'),
-                   'bg-brand-dark text-white' => !request()->routeIs('camera'),
-               ])>
-                Mulai Jepret
-            </a>
-
+            {{-- Divider --}}
             <div class="my-2 border-t border-brand-line"></div>
 
+            {{-- Blok 2: Tombol aksi utama (satu utama, sisanya outline/teks) --}}
+            <a href="{{ route('camera') }}"
+               @click="open = false"
+               class="block rounded-2xl px-4 py-3 text-sm font-semibold transition bg-brand-orange text-white shadow-glow">
+                Mulai Jepret
+            </a>
+            <div class="my-1 border-t border-brand-line/50"></div>
             @auth
-                @if(auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.dashboard') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-brand-orange hover:bg-brand-card-light">
-                        Dashboard Admin
-                    </a>
-                @endif
-                <p class="px-4 pb-2 text-xs text-brand-muted">Masuk sebagai {{ auth()->user()->name }}</p>
+                <p class="px-4 py-2 text-xs text-brand-muted">Masuk sebagai {{ auth()->user()->name }}</p>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="w-full rounded-2xl border border-brand-line px-4 py-3 text-left text-sm font-semibold hover:bg-brand-card-light">
                         Keluar
                     </button>
                 </form>
+                @if(auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="block rounded-2xl px-4 py-3 text-sm font-semibold text-brand-orange hover:bg-brand-card-light">
+                        Dashboard Admin
+                    </a>
+                @endif
             @else
-                <a href="{{ route('login') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold hover:bg-brand-card-light">Masuk</a>
-                <a href="{{ route('register') }}" class="rounded-2xl bg-brand-dark px-4 py-3 text-center text-sm font-semibold text-white">
+                <a href="{{ route('login') }}" class="block rounded-2xl px-4 py-3 text-sm font-semibold text-brand-orange hover:bg-brand-card-light">
+                    Masuk
+                </a>
+                <a href="{{ route('register') }}" class="block rounded-2xl px-4 py-3 text-sm font-semibold text-brand-orange/80 hover:bg-brand-card-light">
                     Daftar Sekarang
                 </a>
             @endauth

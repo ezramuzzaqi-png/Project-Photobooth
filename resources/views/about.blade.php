@@ -29,8 +29,8 @@
             [$stats['users'], 'Pengguna', 'Yang sudah mencoba'],
             [$stats['rating'], 'Rating', 'Penilaian pengguna'],
         ] as [$value, $label, $hint])
-            <div class="p-8 text-center group">
-                <p class="font-serif text-5xl font-extrabold text-brand-orange group-hover:text-brand-orange-hover transition-colors">
+            <div class="p-4 sm:p-8 text-center group">
+                <p class="font-serif text-4xl sm:text-5xl font-extrabold text-brand-orange group-hover:text-brand-orange-hover transition-colors">
                     {{ is_numeric($value) ? number_format($value, 0, ',', '.') : $value }}@if($label === 'Foto diambil' || $label === 'Pengguna')<span class="text-brand-orange/50">+</span>@endif
                 </p>
                 <p class="mt-2 font-semibold group-hover:text-brand-text transition-colors">{{ $label }}</p>

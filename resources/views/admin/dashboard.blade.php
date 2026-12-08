@@ -16,9 +16,9 @@
             ['Foto Hari Ini', $stats['today_photos'], 'text-brand-text'],
             ['Total Template', $stats['total_templates'], 'text-brand-orange'],
         ] as [$label, $value, $tone])
-            <div class="card p-6">
-                <p class="text-sm text-brand-muted">{{ $label }}</p>
-                <p class="mt-1 font-serif text-4xl font-extrabold {{ $tone }}">{{ $value }}</p>
+            <div class="card p-6 min-w-0">
+                <p class="text-sm text-brand-muted truncate">{{ $label }}</p>
+                <p class="mt-1 font-serif text-xl sm:text-2xl md:text-4xl font-extrabold {{ $tone }} break-words">{{ $value }}</p>
             </div>
         @endforeach
     </div>
