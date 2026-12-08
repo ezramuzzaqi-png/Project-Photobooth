@@ -17,7 +17,7 @@
         <div class="animate-rise">
             <span class="badge">
                 <span class="h-1.5 w-1.5 rounded-full bg-brand-orange" aria-hidden="true"></span>
-                Photobooth Online · Tanpa Aplikasi
+                Photobooth · Tanpa Aplikasi
             </span>
 
             <h1 class="mt-6 text-balance font-serif text-[2.5rem] font-extrabold leading-[1.08] md:text-6xl">
